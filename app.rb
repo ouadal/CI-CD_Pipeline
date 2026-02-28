@@ -1,7 +1,5 @@
-FROM ruby:3.2
+def multiply(a, b)
+  a * b
+end
 
-WORKDIR /app
-
-COPY . .
-
-CMD ["ruby", "app.rb"]
+puts "Result: #{multiply(3,4)}"
