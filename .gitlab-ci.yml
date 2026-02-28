@@ -6,4 +6,4 @@ stages:
 test-job:
   stage: test
   script:
-    - ruby app.rbgit 
+    - ruby app.rb
