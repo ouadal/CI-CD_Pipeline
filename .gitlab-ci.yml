@@ -6,4 +6,5 @@ stages:
 test-job:
   stage: test
   script:
-    - ruby app.rb
+    - gem install bundler
+    - bundle install

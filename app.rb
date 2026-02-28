@@ -1,5 +1,39 @@
-def multiply(a, b)
-  a * b
+require "sinatra"
+
+set :bind, "0.0.0.0"
+
+tasks = []
+
+get "/" do
+  @tasks = tasks
+  erb :index
 end
 
-puts "Result: #{multiply(3,4)}"
+post "/add" do
+  tasks << params[:task]
+  redirect "/"
+end
+
+__END__
+
+@@index
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Todo App</title>
+</head>
+<body>
+  <h1>My Todo List</h1>
+
+  <form action="/add" method="post">
+    <input type="text" name="task" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    <% @tasks.each do |task| %>
+      <li><%= task %></li>
+    <% end %>
+  </ul>
+</body>
+</html>
