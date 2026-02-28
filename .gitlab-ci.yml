@@ -1,15 +1,9 @@
-image: docker:latest
-
-services:
-  - docker:dind
+image: ruby:3.2
 
 stages:
-  - build
+  - test
 
-variables:
-  DOCKER_DRIVER: overlay2
-
-build-job:
-  stage: build
+test-job:
+  stage: test
   script:
-    - docker build -t ruby-pipeline .
+    - ruby app.rbgit 
