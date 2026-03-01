@@ -11,8 +11,6 @@ stages:
 variables:
   DOCKER_TLS_CERTDIR: ""
 
-before_script:
-  - docker info
 
 test-job:
   image: ruby:3.2
@@ -25,6 +23,7 @@ test-job:
 build-job:
   stage: build
   script:
+    - docker info
     - docker build -t todo-app .
 
 scan-job:
