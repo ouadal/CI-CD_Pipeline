@@ -2,7 +2,7 @@
 
 Une application web moderne de gestion de tâches (Todo List) construite avec Ruby Sinatra et un design glassmorphisme professionnel.
 
-## 🎨 Fonctionnalités
+##  Fonctionnalités
 
 ### Interface Utilisateur
 - **Design Glassmorphisme** : Interface moderne avec effets de verre dépoli (backdrop-filter blur)
@@ -25,7 +25,7 @@ Une application web moderne de gestion de tâches (Todo List) construite avec Ru
 - **Halo au Focus** : Effet de glow violet sur l'input lors du focus
 - **Espacement Généreux** : Padding de 50px pour un design aéré
 
-## 🚀 Technologies Utilisées
+##  Technologies Utilisées
 
 - **Backend** : Ruby 3.2 + Sinatra 4.2.1
 - **Serveur** : Puma 7.2.0
@@ -33,7 +33,7 @@ Une application web moderne de gestion de tâches (Todo List) construite avec Ru
 - **Conteneurisation** : Docker
 - **Typographie** : Google Fonts (Poppins)
 
-## 📦 Installation et Lancement
+##  Installation et Lancement
 
 ### Option 1 : Avec Docker (Recommandé)
 
@@ -58,7 +58,7 @@ bundle install
 ruby app.rb
 ```
 
-## 📁 Structure du Projet
+##  Structure du Projet
 
 ```
 group_project/
@@ -71,7 +71,7 @@ group_project/
 └── README.md           # Documentation
 ```
 
-## 🎯 Modifications Apportées
+##  Modifications Apportées
 
 ### 1. Design Glassmorphisme
 - Fond semi-transparent avec `rgba(255, 255, 255, 0.1)`
@@ -120,7 +120,7 @@ group_project/
 - Padding ajusté pour mobile
 - Taille de police responsive
 
-## 🛠 Dépendances
+##  Dépendances
 
 ```ruby
 gem 'sinatra'    # Framework web minimaliste
@@ -130,7 +130,7 @@ gem 'rackup'     # Serveur Rack
 gem 'puma'       # Serveur HTTP performant
 ```
 
-## 🎨 Palette de Couleurs
+##  Palette de Couleurs
 
 - **Fond Principal** : Dégradé #667eea → #764ba2
 - **Glassmorphisme** : rgba(255, 255, 255, 0.1-0.25)
@@ -140,27 +140,12 @@ gem 'puma'       # Serveur HTTP performant
 - **Progression** : #4cd137 (vert)
 - **Focus** : rgba(138, 43, 226, 0.6) (violet)
 
-## 📝 Routes API
+##  Routes API
 
 - `GET /` : Affiche la liste des tâches
 - `POST /add` : Ajoute une nouvelle tâche
 - `POST /toggle/:id` : Coche/Décoche une tâche
 - `POST /delete/:id` : Supprime une tâche
 
-## 🌟 Fonctionnalités Futures
 
-- Édition de tâches existantes
-- Filtres (Toutes / Actives / Complétées)
-- Persistance des données (base de données)
-- Drag & drop pour réorganiser
-- Dates d'échéance
-- Catégories personnalisées
-- Mode sombre/clair
 
-## 📄 Licence
-
-Projet éducatif - Libre d'utilisation
-
-## 👥 Auteurs
-
-Projet développé avec Kiro AI
