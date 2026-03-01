@@ -1,10 +1,25 @@
-image: ruby:3.2
+image: docker:latest
+
+services:
+  - docker:dind
 
 stages:
   - test
+  - build
+
+variables:
+  DOCKER_TLS_CERTDIR: ""
 
 test-job:
+  image: ruby:3.2
   stage: test
   script:
     - gem install bundler
     - bundle install
+    - bundle exec rspec
+
+build-job:
+  stage: build
+  script:
+    - docker info
+    - docker build -t todo-app .
