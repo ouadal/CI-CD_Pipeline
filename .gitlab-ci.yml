@@ -10,8 +10,9 @@ stages:
 
 variables:
   DOCKER_TLS_CERTDIR: ""
+  IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
 
-
+# ---------------- TEST ----------------
 test-job:
   image: ruby:3.2
   stage: test
@@ -20,18 +21,20 @@ test-job:
     - bundle install
     - bundle exec rspec
 
+# ---------------- BUILD ----------------
 build-job:
   stage: build
   script:
     - docker info
-    - docker build -t todo-app .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $IMAGE_NAME .
+    - docker push $IMAGE_NAME
 
+# ---------------- SCAN ----------------
 scan-job:
   stage: scan
-  image: 
+  image:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
-    - trivy image --exit-code 0 --severity HIGH,CRITICAL todo-app
-
-
+    - trivy image --exit-code 0 --severity HIGH,CRITICAL $IMAGE_NAME
