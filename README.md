@@ -1,15 +1,23 @@
 # Todo App – DevOps Project
 
-## Description
+Application web de gestion de tâches construite avec **Ruby** et **Sinatra**, dotée d'un design **glassmorphisme** moderne, conteneurisée avec **Docker** et intégrée dans une pipeline **CI/CD GitLab**.
 
-Application web simple développée avec **Ruby** et **Sinatra**, conteneurisée avec **Docker** et intégrée dans une pipeline **CI/CD GitLab**.
+---
 
-**Objectifs DevOps couverts :**
-- Gestion de versions avec Git
-- Travail par branches et Merge Requests
-- Tests automatisés avec RSpec
-- Conteneurisation Docker
-- Intégration Continue (CI)
+## Fonctionnalités
+
+**Interface utilisateur**
+- Design glassmorphisme avec effets de verre dépoli (`backdrop-filter: blur`)
+- Dégradé violet élégant (`#667eea → #764ba2`)
+- Typographie moderne avec la police **Poppins** (Google Fonts)
+- Animations fluides sur tous les éléments interactifs
+- Responsive design adapté mobile
+
+**Gestion des tâches**
+- Ajout, suppression et complétion de tâches
+- Badges de priorité colorés (🔴 Urgent / 🔵 Normal)
+- Barre de progression dynamique (pourcentage de complétion)
+- Effet barré et opacité réduite pour les tâches terminées
 
 ---
 
@@ -18,7 +26,8 @@ Application web simple développée avec **Ruby** et **Sinatra**, conteneurisée
 | Technologie | Rôle |
 |-------------|------|
 | Ruby 3.2 | Langage principal |
-| Sinatra | Framework web |
+| Sinatra 4.2.1 | Framework web |
+| Puma 7.2.0 | Serveur HTTP |
 | RSpec | Tests automatisés |
 | Docker | Conteneurisation |
 | GitLab CI/CD | Pipeline d'intégration continue |
@@ -28,37 +37,46 @@ Application web simple développée avec **Ruby** et **Sinatra**, conteneurisée
 ## Structure du projet
 
 ```
-.
+group_project/
 ├── app/
-│   └── app.rb
+│   └── app.rb              # Application Sinatra principale
+├── public/
+│   └── style.css           # Styles CSS (glassmorphisme)
 ├── spec/
-│   └── app_spec.rb
-├── Dockerfile
-├── Gemfile
+│   └── app_spec.rb         # Tests RSpec
+├── Dockerfile              # Configuration Docker
+├── Gemfile                 # Dépendances Ruby
 ├── Gemfile.lock
-└── .gitlab-ci.yml
+├── .gitlab-ci.yml          # Pipeline CI/CD GitLab
+└── README.md
 ```
 
 ---
 
-## Installation en local
+## Installation
 
-### 1. Cloner le projet
+### Option 1 – Docker (recommandé)
 
 ```bash
+# Construire l'image
+docker build -t todo-app .
+
+# Lancer le conteneur
+docker run -p 4567:4567 todo-app
+```
+
+### Option 2 – Installation locale
+
+```bash
+# Cloner le projet
 git clone <repository_url>
 cd group_project
-```
 
-### 2. Installer les dépendances
-
-```bash
+# Installer les dépendances
+gem install bundler
 bundle install
-```
 
-### 3. Lancer l'application
-
-```bash
+# Lancer l'application
 ruby app/app.rb
 ```
 
@@ -67,8 +85,6 @@ L'application est accessible sur : **http://localhost:4567**
 ---
 
 ## Tests
-
-Les tests sont écrits avec **RSpec** :
 
 ```bash
 bundle exec rspec
@@ -82,21 +98,14 @@ Résultat attendu :
 
 ---
 
-## Docker
+## Routes API
 
-### Construire l'image
-
-```bash
-docker build -t todo-app .
-```
-
-### Lancer le conteneur
-
-```bash
-docker run -p 4567:4567 todo-app
-```
-
-L'application est accessible sur : **http://localhost:4567**
+| Méthode | Route | Description |
+|---------|-------|-------------|
+| `GET` | `/` | Affiche la liste des tâches |
+| `POST` | `/add` | Ajoute une nouvelle tâche |
+| `POST` | `/toggle/:id` | Coche / décoche une tâche |
+| `POST` | `/delete/:id` | Supprime une tâche |
 
 ---
 
@@ -104,12 +113,9 @@ L'application est accessible sur : **http://localhost:4567**
 
 La pipeline GitLab comprend deux stages :
 
-**Stage `test`**
-- Installation des dépendances
-- Exécution des tests RSpec
+**Stage `test`** — Installation des dépendances + exécution des tests RSpec
 
-**Stage `build`**
-- Construction de l'image Docker
+**Stage `build`** — Construction de l'image Docker
 
 Cette pipeline garantit la validation automatique du code, l'intégrité des tests et la reproductibilité via Docker.
 
@@ -126,6 +132,16 @@ Les modifications sont intégrées dans `main` via **Merge Request**.
 
 ---
 
+## Contribution
+
+1. Forker le projet
+2. Créer une branche pour votre feature (`git checkout -b feature/ma-feature`)
+3. Commiter vos changements (`git commit -m 'Ajouter ma feature'`)
+4. Pusher la branche (`git push origin feature/ma-feature`)
+5. Ouvrir une **Merge Request**
+
+---
+
 ## Améliorations futures
 
 - Scan de vulnérabilités (Trivy)
@@ -135,6 +151,11 @@ Les modifications sont intégrées dans `main` via **Merge Request**.
 
 ---
 
-## Auteur
+## Auteurs
 
 Projet réalisé dans le cadre d'un **Master 2 DevOps**.
+
+- Priscille GOGOYI
+- Jonas EDEY
+- Ouadal ISSIFOU
+- Joseph LODONOU
