@@ -1,76 +1,112 @@
-# Todo App - Application de Gestion de Tâches
+# Todo App – DevOps Project
 
-Une application web moderne de gestion de tâches (Todo List) construite avec Ruby Sinatra et un design glassmorphisme professionnel.
+Application web de gestion de tâches construite avec **Ruby** et **Sinatra**, dotée d'un design **glassmorphisme** moderne, conteneurisée avec **Docker** et intégrée dans une pipeline **CI/CD GitLab**.
 
+<<<<<<< README.md
 ##  Fonctionnalités
+=======
+---
+>>>>>>> README.md
 
-### Interface Utilisateur
-- **Design Glassmorphisme** : Interface moderne avec effets de verre dépoli (backdrop-filter blur)
-- **Dégradé Violet** : Arrière-plan avec gradient élégant (#667eea → #764ba2)
-- **Typographie Moderne** : Police Poppins de Google Fonts avec différentes graisses
-- **Animations Fluides** : Transitions et animations sur tous les éléments interactifs
+## Fonctionnalités
 
-### Gestion des Tâches
-- **Ajout de Tâches** : Formulaire avec input stylisé et bouton avec dégradé
-- **Badges de Priorité** : Pastilles colorées (Rouge = Urgent, Bleu = Normal)
-- **Actions au Survol** : Boutons d'action qui apparaissent uniquement au hover
-  - ✓ Cocher/Décocher une tâche (avec effet barré)
-  - 🗑 Supprimer une tâche
-- **Barre de Progression** : Indicateur visuel en haut de la carte qui se remplit automatiquement selon le pourcentage de tâches complétées
+**Interface utilisateur**
+- Design glassmorphisme avec effets de verre dépoli (`backdrop-filter: blur`)
+- Dégradé violet élégant (`#667eea → #764ba2`)
+- Typographie moderne avec la police **Poppins** (Google Fonts)
+- Animations fluides sur tous les éléments interactifs
+- Responsive design adapté mobile
 
-### Effets Visuels
-- **Bordures Fines** : Bordures blanches avec opacité 0.2 pour simuler le reflet du verre
-- **Flou Augmenté** : backdrop-filter: blur(15px) sur le conteneur principal
-- **Ombres Portées** : Effets d'ombre au survol des éléments
-- **Halo au Focus** : Effet de glow violet sur l'input lors du focus
-- **Espacement Généreux** : Padding de 50px pour un design aéré
+**Gestion des tâches**
+- Ajout, suppression et complétion de tâches
+- Badges de priorité colorés (Urgent / Normal)
+- Barre de progression dynamique (pourcentage de complétion)
+- Effet barré et opacité réduite pour les tâches terminées
 
+<<<<<<< README.md
 ##  Technologies Utilisées
+=======
+---
+>>>>>>> README.md
 
-- **Backend** : Ruby 3.2 + Sinatra 4.2.1
-- **Serveur** : Puma 7.2.0
-- **Frontend** : HTML5 + CSS3 (Glassmorphisme)
-- **Conteneurisation** : Docker
-- **Typographie** : Google Fonts (Poppins)
+## Technologies
 
+<<<<<<< README.md
 ##  Installation et Lancement
+=======
+| Technologie | Rôle |
+|-------------|------|
+| Ruby 3.2 | Langage principal |
+| Sinatra 4.2.1 | Framework web |
+| Puma 7.2.0 | Serveur HTTP |
+| RSpec | Tests automatisés |
+| Docker | Conteneurisation |
+| GitLab CI/CD | Pipeline d'intégration continue |
+>>>>>>> README.md
 
-### Option 1 : Avec Docker (Recommandé)
+---
+
+## Structure du projet
+
+```
+group_project/
+├── app/
+│   └── app.rb              # Application Sinatra principale
+├── public/
+│   └── style.css           # Styles CSS (glassmorphisme)
+├── spec/
+│   └── app_spec.rb         # Tests RSpec
+├── Dockerfile              # Configuration Docker
+├── Gemfile                 # Dépendances Ruby
+├── Gemfile.lock
+├── .gitlab-ci.yml          # Pipeline CI/CD GitLab
+└── README.md
+```
+
+---
+
+## Installation
+
+### Option 1 – Docker (recommandé)
 
 ```bash
-# Construire l'image Docker
+# Construire l'image
 docker build -t todo-app .
 
-# Lancer l'application
+# Lancer le conteneur
 docker run -p 4567:4567 todo-app
 ```
 
-L'application sera accessible sur **http://localhost:4567**
-
-### Option 2 : Installation Locale
+### Option 2 – Installation locale
 
 ```bash
+# Cloner le projet
+git clone <repository_url>
+cd group_project
+
 # Installer les dépendances
 gem install bundler
 bundle install
 
 # Lancer l'application
-ruby app.rb
+ruby app/app.rb
 ```
 
+<<<<<<< README.md
 ##  Structure du Projet
+=======
+L'application est accessible sur : **http://localhost:4567**
+>>>>>>> README.md
 
-```
-group_project/
-├── app.rb              # Application Sinatra principale
-├── public/
-│   └── style.css       # Styles CSS avec glassmorphisme
-├── Gemfile             # Dépendances Ruby
-├── Dockerfile          # Configuration Docker
-├── .gitlab-ci.yml      # Pipeline CI/CD GitLab
-└── README.md           # Documentation
+---
+
+## Tests
+
+```bash
+bundle exec rspec
 ```
 
+<<<<<<< README.md
 ##  Modifications Apportées
 
 ### 1. Design Glassmorphisme
@@ -131,21 +167,83 @@ gem 'puma'       # Serveur HTTP performant
 ```
 
 ##  Palette de Couleurs
+=======
+Résultat attendu :
 
-- **Fond Principal** : Dégradé #667eea → #764ba2
-- **Glassmorphisme** : rgba(255, 255, 255, 0.1-0.25)
-- **Texte** : #ffffff (blanc pur) et #f0f0f0 (gris clair)
-- **Priorité Urgente** : #ff4757 (rouge)
-- **Priorité Normale** : #5352ed (bleu)
-- **Progression** : #4cd137 (vert)
-- **Focus** : rgba(138, 43, 226, 0.6) (violet)
+```
+1 example, 0 failures
+```
 
+---
+>>>>>>> README.md
+
+## Routes API
+
+<<<<<<< README.md
 ##  Routes API
+=======
+| Méthode | Route | Description |
+|---------|-------|-------------|
+| `GET` | `/` | Affiche la liste des tâches |
+| `POST` | `/add` | Ajoute une nouvelle tâche |
+| `POST` | `/toggle/:id` | Coche / décoche une tâche |
+| `POST` | `/delete/:id` | Supprime une tâche |
+>>>>>>> README.md
 
-- `GET /` : Affiche la liste des tâches
-- `POST /add` : Ajoute une nouvelle tâche
-- `POST /toggle/:id` : Coche/Décoche une tâche
-- `POST /delete/:id` : Supprime une tâche
+---
+
+<<<<<<< README.md
 
 
+=======
+## Pipeline CI/CD
 
+La pipeline GitLab comprend deux stages :
+
+**Stage `test`** — Installation des dépendances + exécution des tests RSpec
+
+**Stage `build`** — Construction de l'image Docker
+
+Cette pipeline garantit la validation automatique du code, l'intégrité des tests et la reproductibilité via Docker.
+
+---
+
+## Gestion des branches
+
+| Branche | Rôle |
+|---------|------|
+| `main` | Branche stable |
+| `fix/sinatra-puma` | Branche de développement |
+
+Les modifications sont intégrées dans `main` via **Merge Request**.
+
+---
+
+## Contribution
+
+1. Forker le projet
+2. Créer une branche pour votre feature (`git checkout -b feature/ma-feature`)
+3. Commiter vos changements (`git commit -m 'Ajouter ma feature'`)
+4. Pusher la branche (`git push origin feature/ma-feature`)
+5. Ouvrir une **Merge Request**
+
+---
+
+## Améliorations futures
+
+- Scan de vulnérabilités (Trivy)
+- Déploiement automatique
+- Publication dans un Container Registry
+- Dashboard de monitoring
+
+---
+
+## Auteurs
+
+Projet réalisé dans le cadre d'un **Master 2 DevOps**.
+
+- Priscille GOGOYI
+- Jonas EDEY
+- Ouadal ISSIFOU
+- Joseph LODONOU
+>>>>>>> README.md
