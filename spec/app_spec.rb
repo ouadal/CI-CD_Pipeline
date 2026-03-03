@@ -12,6 +12,6 @@ RSpec.describe 'Todo App' do
   it "loads the home page" do
     get '/'
     expect(last_response).to be_ok
-    expect(last_response.body).to include("My Todo List")
+    expect(last_response.body).to include("Todo App")
   end
 end
