@@ -2,7 +2,7 @@ require_relative '../app'
 require 'rack/test'
 require 'rspec'
 
-RSpec.describe 'Todo App' do
+RSpec.describe 'My Todo App' do
   include Rack::Test::Methods
 
   def app
@@ -12,6 +12,6 @@ RSpec.describe 'Todo App' do
   it "loads the home page" do
     get '/'
     expect(last_response).to be_ok
-    expect(last_response.body).to include("Todo App")
+    expect(last_response.body).to include("My Todo List")
   end
 end
