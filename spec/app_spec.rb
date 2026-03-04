@@ -2,7 +2,7 @@ require_relative '../app'
 require 'rack/test'
 require 'rspec'
 
-RSpec.describe 'Todo App' do
+RSpec.describe 'My Todo App' do
   include Rack::Test::Methods
 
   def app
